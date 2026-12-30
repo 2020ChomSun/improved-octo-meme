@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PyInstaller and release outputs
+build/
+dist/
+release_artifacts/
+release_bundle/
+*.spec
+*.zip
+
+# Sensitive or generated application data
+CSV/
+Data/
+RecoveryVault/
+Backup/
+MailingListRecoveryFile/
+*.ods
+*.odt
+Backups/
+Labels/
+Letters/
+Notes/
+Records/
+Reports/
+Translations/
+*.csv
+*.html
+*.sqlite
+*.sqlite3
+
+# Offline translation models are downloaded by the build workflow
+TranslationModels/*.argosmodel

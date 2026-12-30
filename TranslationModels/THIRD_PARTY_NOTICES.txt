@@ -1,0 +1,14 @@
+Offline translation model third-party notices
+
+Argos Translate lists its software under the MIT License. The language-model
+license classifications below are from the Argos maintainer's model-license
+statement: https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442
+
+CC-BY-4.0 (OPUS-MT): BG, CS, DA, EL, FI, FR, HU, LT, LV, NL, PL, PT, RO, SK, SL
+CC0-1.0 (Argos-trained): ES, GA, IT, KO, SV
+
+Each .argosmodel archive is kept intact and contains its own README.md
+with model-specific training-data and embedded-component attribution.
+Review that README when redistributing or updating an individual model.
+CC-BY-4.0 license: https://creativecommons.org/licenses/by/4.0/
+Argos Translate MIT license: https://github.com/argosopentech/argos-translate/blob/master/LICENSE

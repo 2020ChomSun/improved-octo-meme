@@ -1,0 +1,21 @@
+Language Code,Language Name,Package Version,Model License,Model File,Source URL,SHA256,Size Bytes
+bg,Bulgarian,1.9,CC-BY-4.0 (OPUS-MT),en_bg.argosmodel,https://argos-net.com/v1/translate-en_bg-1_9.argosmodel,28401fbb5f94e1ce8a54e3005beea9d5f08767d67e3e0900940e08722cfc275a,72324211
+cs,Czech,1.9.6,CC-BY-4.0 (OPUS-MT),en_cs.argosmodel,https://argos-net.com/v1/translate-en_cs-1_9_6.argosmodel,f2f5b93fc5a5aa3aa6bece99e0fa9f80487bb9a2ea4e0c3def58d6a4af37c81f,67275814
+da,Danish,1.9,CC-BY-4.0 (OPUS-MT),en_da.argosmodel,https://argos-net.com/v1/translate-en_da-1_9.argosmodel,58c22c1b2f78cdfcb1777cccd88c7959c9eef57647a00440148574d6626d6393,67523692
+el,Greek,1.9,CC-BY-4.0 (OPUS-MT),en_el.argosmodel,https://argos-net.com/v1/translate-en_el-1_9.argosmodel,ac5a359363b14490a2c6614e6c5ae4a58a8bbbc739b17a4cb3616fe46f2c329b,69660890
+es,Spanish,1.0,CC0-1.0 (Argos-trained),en_es.argosmodel,https://argos-net.com/v1/translate-en_es-1_0.argosmodel,d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4,87503191
+fi,Finnish,1.9,CC-BY-4.0 (OPUS-MT),en_fi.argosmodel,https://argos-net.com/v1/translate-en_fi-1_9.argosmodel,172c32485b89233983d1bd4d9e73fc22924ec0cb59bae4c97e299fdd4f083e0e,69132412
+fr,French,1.9,CC-BY-4.0 (OPUS-MT),en_fr.argosmodel,https://argos-net.com/v1/translate-en_fr-1_9.argosmodel,3a65ed83364f4e7b06e30f9dd823db1934899ed3ce839e63f46dc7b09dc797b4,65472327
+ga,Irish,1.1,CC0-1.0 (Argos-trained),en_ga.argosmodel,https://argos-net.com/v1/translate-en_ga-1_1.argosmodel,32dbf8e9b02de42bdbd7c1b1ce550f1a819c28afcbae3ec523aff43cbbd25b37,98857193
+hu,Hungarian,1.9,CC-BY-4.0 (OPUS-MT),en_hu.argosmodel,https://argos-net.com/v1/translate-en_hu-1_9.argosmodel,63cd48e94fce5041fb0b3ef6394900a5f4ea014f90f9509e57bf10d79d8bbb10,67859271
+it,Italian,1.0,CC0-1.0 (Argos-trained),en_it.argosmodel,https://argos-net.com/v1/translate-en_it-1_0.argosmodel,dde2180001a47904ecbbd688a41e35db8a040e4fd5b52e4f29b4bb499516ab32,87660780
+ko,Korean,1.1,CC0-1.0 (Argos-trained),en_ko.argosmodel,https://argos-net.com/v1/translate-en_ko-1_1.argosmodel,e03d8e65e6d44525ec5808c3409fcf8728c76c2c76925372b6d3dc3278de17fc,120789009
+lt,Lithuanian,1.9,CC-BY-4.0 (OPUS-MT),en_lt.argosmodel,https://argos-net.com/v1/translate-en_lt-1_9.argosmodel,d15e1f3cc1042adcc7907234b3a9e6fd19fee20e9f3de6ff5515a31f0b59bedc,67740148
+lv,Latvian,1.9,CC-BY-4.0 (OPUS-MT),en_lv.argosmodel,https://argos-net.com/v1/translate-en_lv-1_9.argosmodel,c95a467af846f67531685c57ff42f10548fc2eaf5e7c59f50c05e95a6e00ce73,68206333
+nl,Dutch,1.8,CC-BY-4.0 (OPUS-MT),en_nl.argosmodel,https://argos-net.com/v1/translate-en_nl-1_8.argosmodel,91406f040619fb519e16af9c304709e9f3195297e626eec6924d62c7c981a33b,71504559
+pl,Polish,1.9,CC-BY-4.0 (OPUS-MT),en_pl.argosmodel,https://argos-net.com/v1/translate-en_pl-1_9.argosmodel,85d865369326b6d8220876fbd7bc552fa5ec8b99e81161fab4a26f78187cedbc,67294886
+pt,Portuguese,1.9,CC-BY-4.0 (OPUS-MT),en_pt.argosmodel,https://argos-net.com/v1/translate-en_pt-1_9.argosmodel,0c5350a2fa5b923de1346edc0d42e08e38bab2e33cede3a0b9a48eb4281ad8a9,66179184
+ro,Romanian,1.9,CC-BY-4.0 (OPUS-MT),en_ro.argosmodel,https://argos-net.com/v1/translate-en_ro-1_9.argosmodel,bf8909d2b1e734f73ef4e892fd53c68fa4a96853b5b786b16da596a5ed258003,71049078
+sk,Slovak,1.9,CC-BY-4.0 (OPUS-MT),en_sk.argosmodel,https://argos-net.com/v1/translate-en_sk-1_9.argosmodel,937a73ea56435772a60623959b4f3873dbe65c3de7446f3462919a32c62fd788,71114489
+sl,Slovenian,1.9,CC-BY-4.0 (OPUS-MT),en_sl.argosmodel,https://argos-net.com/v1/translate-en_sl-1_9.argosmodel,19bd9c6188f5a36722aac4ed1601b4824b10081efa25fff39de50f1879c37f57,69632517
+sv,Swedish,1.5,CC0-1.0 (Argos-trained),en_sv.argosmodel,https://argos-net.com/v1/translate-en_sv-1_5.argosmodel,d697224b443d212a04d24eb2ea0b615cb663eb24d4d21b70979673507b4d1e49,107585048

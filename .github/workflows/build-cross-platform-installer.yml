@@ -1,0 +1,147 @@
+name: Build cross-platform installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-models:
+    name: Download offline translation models
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and verify models
+        run: python download_translation_models.py
+
+      - name: Upload model bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-translation-models
+          path: TranslationModels
+          if-no-files-found: error
+          retention-days: 1
+
+  build-platform:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    needs: prepare-models
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: windows-latest
+          - platform: macos
+            runner: macos-latest
+          - platform: linux
+            runner: ubuntu-24.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Download offline translation models
+        uses: actions/download-artifact@v4
+        with:
+          name: offline-translation-models
+          path: TranslationModels
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pip python3-tk python3-venv
+
+      - name: Set up Python
+        if: runner.os != 'Linux'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create Linux build environment
+        if: runner.os == 'Linux'
+        run: python3 -m venv .venv
+
+      - name: Install CPU-only PyTorch
+        if: runner.os == 'Windows'
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+        shell: bash
+
+      - name: Install Python dependencies
+        if: runner.os != 'Linux'
+        run: python -m pip install -r requirements.txt
+
+      - name: Install Linux Python dependencies
+        if: runner.os == 'Linux'
+        run: |
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/python -m pip install -r requirements.txt
+
+      - name: Build platform installer
+        if: runner.os != 'Linux'
+        run: python build_release.py
+
+      - name: Build Linux installer
+        if: runner.os == 'Linux'
+        run: .venv/bin/python build_release.py
+
+      - name: Upload platform build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: release_artifacts/${{ matrix.platform }}
+          if-no-files-found: error
+          retention-days: 14
+
+  assemble-installer:
+    name: Assemble and publish installer
+    needs: build-platform
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Download platform builds
+        uses: actions/download-artifact@v4
+        with:
+          path: release_artifacts
+
+      - name: Assemble OS-specific installer ZIPs
+        run: python3 assemble_release.py
+
+      - name: Upload installer ZIPs
+        uses: actions/upload-artifact@v4
+        with:
+          name: MailingListSystem-Installers
+          path: MailingListSystem_*_Installer.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Mailing List System ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            MailingListSystem_windows_Installer.zip
+            MailingListSystem_macos_Installer.zip
+            MailingListSystem_linux_Installer.zip
